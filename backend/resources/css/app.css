@@ -1,0 +1,230 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.app-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    padding: 18px clamp(16px, 4vw, 48px);
+    background: #fff;
+    border-bottom: 1px solid #ead9dc;
+    font-family: "Kantumruy Pro", "Noto Sans Khmer", "Khmer OS System", "Leelawadee UI", sans-serif;
+    line-height: normal;
+}
+
+.app-header-brand {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: 12px;
+}
+
+.app-header-logo {
+    flex: 0 0 auto;
+    width: 76px;
+    height: 48px;
+    object-fit: contain;
+}
+
+.app-header-copy {
+    min-width: 0;
+}
+
+.app-header-user {
+    position: relative;
+    grid-column: 4;
+    grid-row: 1;
+}
+
+.app-header-user summary {
+    list-style: none;
+    cursor: pointer;
+}
+
+.app-header-user summary::-webkit-details-marker {
+    display: none;
+}
+
+.app-header-user-toggle {
+    display: grid;
+    width: 40px;
+    height: 40px;
+    place-items: center;
+    border: 1px solid #ead9dc;
+    border-radius: 50%;
+    color: #812032;
+    background: #fff8f9;
+}
+
+.app-header-user-toggle:hover,
+.app-header-user[open] .app-header-user-toggle {
+    background: #f9e8eb;
+}
+
+.app-header-user-toggle:focus-visible {
+    outline: 2px solid #812032;
+    outline-offset: 2px;
+}
+
+.app-header-user-toggle svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.8;
+}
+
+.app-header-user-menu {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    z-index: 50;
+    width: 260px;
+    max-width: calc(100vw - 32px);
+    padding: 16px;
+    border: 1px solid #ead9dc;
+    border-radius: 10px;
+    background: #fff;
+    box-shadow: 0 12px 32px rgba(66, 31, 39, 0.16);
+}
+
+.app-header-user-label {
+    margin: 0 0 6px;
+    color: #716a70;
+    font-size: 12px;
+}
+
+.app-header-user-name,
+.app-header-user-username {
+    display: block;
+    overflow-wrap: anywhere;
+}
+
+.app-header-user-name {
+    color: #812032;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.app-header-user-username {
+    margin-top: 2px;
+    color: #716a70;
+    font-size: 13px;
+}
+
+.app-header-user-profile {
+    display: inline-flex;
+    margin-top: 14px;
+    color: #812032;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: underline;
+}
+
+.app-header-user-logout-form {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid #ead9dc;
+}
+
+.app-header-user-logout {
+    display: block;
+    width: 100%;
+    border: 0;
+    padding: 8px 10px;
+    border-radius: 8px;
+    color: #812032;
+    background: #fff8f9;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 150ms ease;
+}
+
+.app-header-user-logout:hover {
+    background: #f9e8eb;
+}
+
+.app-header-user-logout:focus-visible {
+    outline: 2px solid #812032;
+    outline-offset: 2px;
+}
+
+.app-header h1 {
+    margin: 0;
+    color: #812032;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.app-header p {
+    margin: 4px 0 0;
+    color: #716a70;
+    font-size: 13px;
+}
+
+.app-header-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+    grid-column: 3;
+    grid-row: 1;
+    width: fit-content;
+    max-width: 100%;
+    padding: 5px;
+    border: 1px solid #ead9dc;
+    border-radius: 12px;
+    background: #fff8f9;
+}
+
+.app-header-nav a,
+.app-header-nav button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 36px;
+    border: 0;
+    padding: 8px 12px;
+    border-radius: 8px;
+    color: #812032;
+    background: transparent;
+    font: inherit;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 150ms ease, color 150ms ease;
+}
+
+.app-header-nav a:hover,
+.app-header-nav button:hover,
+.app-header-nav a[aria-current="page"] {
+    background: #f9e8eb;
+}
+
+.app-header-nav a:focus-visible,
+.app-header-nav button:focus-visible {
+    outline: 2px solid #812032;
+    outline-offset: 2px;
+}
+
+@media (max-width: 720px) {
+    .app-header-brand {
+        grid-template-columns: auto minmax(0, 1fr) auto;
+    }
+
+    .app-header-nav {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        justify-self: start;
+    }
+
+    .app-header-user {
+        grid-column: 3;
+        grid-row: 1;
+    }
+}
